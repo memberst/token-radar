@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocol board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Radar</h1>
+      <p class="lede">Which protocols without a token would be worth the most if they launched one — priced the way the market already prices the ones that trade.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>Snapshot</dt><dd id="meta-asof">—</dd></div>
+      <div><dt>Source</dt><dd>DefiLlama protocol index</dd></div>
+      <div><dt>Model</dt><dd id="meta-model">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="facts" aria-label="Coverage">
+    <div class="fact"><span class="fact-num" id="fact-watchlist">—</span><span class="fact-label">watchlist protocols covered</span></div>
+    <div class="fact"><span class="fact-num" id="fact-board">—</span><span class="fact-label">pre-token rows scored</span></div>
+    <div class="fact"><span class="fact-num" id="fact-early">—</span><span class="fact-label">early rows below the floor</span></div>
+    <div class="fact"><span class="fact-num" id="fact-live">—</span><span class="fact-label">live-token protocols set aside</span></div>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <input id="search" type="search" placeholder="Search name, slug, category or chain…" aria-label="Search protocols" autocomplete="off">
+    <select id="category" aria-label="Filter by category"></select>
+    <div class="tabs" role="tablist" aria-label="Token status">
+      <button id="tab-pre" class="tab active" role="tab" aria-selected="true">Pre-token</button>
+      <button id="tab-live" class="tab" role="tab" aria-selected="false">Live token</button>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <section class="board-wrap">
+    <table id="board">
+      <thead id="board-head"></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+  </section>
+
+  <section class="model" aria-label="Model">
+    <h2>How the implied value is built</h2>
+    <p class="formula">implied = round(tvl_usd &times; category_multiple &times; (1 + clamp(change_7d, &minus;60, 120) / 100 &times; 0.5) &times; (0.6 + min(age_days, 1095) / 1095 &times; 0.4))</p>
+    <p>The <strong>category multiple</strong> is the median market-cap-to-TVL ratio of the live-token protocols in the same category. When a category has fewer than 3 live-token protocols, the global median is used instead — currently <strong id="global-mult">—</strong>. Growth is the protocol&rsquo;s own 7-day TVL change, clamped to &minus;60%…+120% and half-weighted. Maturity rewards time spent running with no token: a protocol that has run for years with no token has had longer to build the base a launch would price. Age unknown means 365 days.</p>
+    <table id="multiples">
+      <thead><tr><th>Category</th><th class="num">Multiple</th><th class="num">Live-token count</th><th>Source</th></tr></thead>
+      <tbody id="multiples-body"></tbody>
+    </table>
+    <p class="honesty">Implied value is a model, not a promise. &ldquo;No token&rdquo; means the protocol records no token in the snapshot, not that it has none.</p>
+  </section>
+</main>
+
+<dialog id="detail" aria-label="Protocol detail">
+  <div id="detail-body"></div>
+  <form method="dialog" class="detail-close"><button value="close">Close</button></form>
+</dialog>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
