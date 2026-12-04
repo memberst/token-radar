@@ -1,12 +1,16 @@
 # Token Radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/memberst/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/memberst/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 A token launch radar: it reads a sealed snapshot of the protocol universe (DefiLlama,
 fetched 2026-11-14), finds the protocols that record no token and are not a wrapped, staked
 or bridged product of a token that already trades, ranks them by an implied launch value,
 and hands in a web dashboard with a board, a per-protocol detail view, and a farm plan for
 each one.
 
-An entry for make.fun's `token-radar-01` bounty. The dashboard is a static page with no
+An entry for [make.fun's `token-radar-01` bounty](https://make.fun/bounty/token-radar-01). The dashboard is a static page with no
 network: `main.ts` writes `board.json`, `data.js`, `dashboard/` and `screenshots/` to
 `/output`, plus `dossier.json` built with the vendored `vendor/makefun-board.ts`.
 
